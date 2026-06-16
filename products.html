@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% set heading='Product Management' %}
+{% block content %}
+<section class="panel form-panel">
+    <h2>Add New Product</h2>
+    <form method="POST" class="advanced-form">
+        <input name="name" placeholder="Product name" required>
+        <input name="sku" placeholder="SKU code" required>
+        <select name="category_id" required><option value="">Category</option>{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+        <select name="supplier_id" required><option value="">Supplier</option>{% for s in suppliers %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+        <input name="quantity" type="number" placeholder="Quantity" required>
+        <input name="reorder_level" type="number" placeholder="Reorder level" required>
+        <input name="cost_price" type="number" step="0.01" placeholder="Cost price" required>
+        <input name="selling_price" type="number" step="0.01" placeholder="Selling price" required>
+        <button class="btn primary">Add Product</button>
+    </form>
+</section>
+<section class="panel">
+    <div class="panel-head"><h2>Product List</h2><form><input class="search" name="q" value="{{ q }}" placeholder="Search name, SKU, category..."></form></div>
+    <div class="table-wrap"><table><thead><tr><th>Name</th><th>SKU</th><th>Category</th><th>Supplier</th><th>Qty</th><th>Cost</th><th>Sell</th><th>Action</th></tr></thead><tbody>
+        {% for p in products %}<tr><td>{{ p.name }}</td><td>{{ p.sku }}</td><td>{{ p.category }}</td><td>{{ p.supplier }}</td><td><span class="badge {{ 'red' if p.quantity <= p.reorder_level else 'green' }}">{{ p.quantity }}</span></td><td>₹{{ p.cost_price }}</td><td>₹{{ p.selling_price }}</td><td><form method="POST" action="{{ url_for('delete_product', product_id=p.id) }}" onsubmit="return confirm('Delete this product?')"><button class="icon-btn">Delete</button></form></td></tr>{% else %}<tr><td colspan="8">No products found.</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% set heading='Category Management' %}
+{% block content %}
+<section class="panel form-panel"><h2>Add Category</h2><form method="POST" class="inline-form"><input name="name" placeholder="Category name" required><button class="btn primary">Add</button></form></section>
+<section class="panel"><h2>Categories</h2><div class="cards-list">{% for c in categories %}<div class="mini-card"><i class="fa-solid fa-layer-group"></i><span>{{ c.name }}</span></div>{% endfor %}</div></section>
+{% endblock %}

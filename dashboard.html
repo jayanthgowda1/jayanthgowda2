@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% set heading='Inventory Dashboard' %}
+{% block content %}
+<section class="stats-grid">
+    <div class="stat-card"><span>Total Products</span><strong>{{ stats.products }}</strong><i class="fa-solid fa-box"></i></div>
+    <div class="stat-card"><span>Categories</span><strong>{{ stats.categories }}</strong><i class="fa-solid fa-layer-group"></i></div>
+    <div class="stat-card"><span>Suppliers</span><strong>{{ stats.suppliers }}</strong><i class="fa-solid fa-truck"></i></div>
+    <div class="stat-card danger"><span>Low Stock</span><strong>{{ stats.low_stock }}</strong><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <div class="stat-card wide"><span>Total Stock Value</span><strong>₹{{ '%.2f'|format(stats.stock_value) }}</strong><i class="fa-solid fa-indian-rupee-sign"></i></div>
+</section>
+<section class="grid-two">
+    <div class="panel"><h2>Stock by Category</h2><canvas id="categoryChart"></canvas></div>
+    <div class="panel"><h2>Stock Movement</h2><canvas id="movementChart"></canvas></div>
+</section>
+<section class="grid-two">
+    <div class="panel"><h2>Low Stock Alerts</h2>
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Qty</th><th>Reorder</th><th>Status</th></tr></thead><tbody>
+            {% for item in low_stock %}<tr><td>{{ item.name }}</td><td>{{ item.quantity }}</td><td>{{ item.reorder_level }}</td><td><span class="badge red">Reorder</span></td></tr>{% else %}<tr><td colspan="4">No low stock items.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </div>
+    <div class="panel"><h2>Recent Transactions</h2>
+        <div class="table-wrap"><table><thead><tr><th>Product</th><th>Type</th><th>Qty</th><th>Date</th></tr></thead><tbody>
+            {% for tx in recent %}<tr><td>{{ tx.product }}</td><td><span class="badge {{ 'green' if tx.type=='IN' else 'orange' }}">{{ tx.type }}</span></td><td>{{ tx.quantity }}</td><td>{{ tx.created_at }}</td></tr>{% else %}<tr><td colspan="4">No transactions yet.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </div>
+</section>
+{% endblock %}

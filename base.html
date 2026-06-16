@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or 'Inventory Pro' }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory Pro</span></div>
+        <nav>
+            <a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="{{ url_for('products') }}"><i class="fa-solid fa-box-open"></i> Products</a>
+            <a href="{{ url_for('transactions') }}"><i class="fa-solid fa-right-left"></i> Stock In/Out</a>
+            <a href="{{ url_for('categories') }}"><i class="fa-solid fa-layer-group"></i> Categories</a>
+            <a href="{{ url_for('suppliers') }}"><i class="fa-solid fa-truck-fast"></i> Suppliers</a>
+        </nav>
+        <div class="user-card">
+            <div class="avatar">{{ session.get('username','A')[0]|upper }}</div>
+            <div><strong>{{ session.get('username','Admin') }}</strong><small>{{ session.get('role','Admin') }}</small></div>
+        </div>
+    </aside>
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Advanced Mini Project</p>
+                <h1>{{ heading or 'Inventory Dashboard' }}</h1>
+            </div>
+            <a class="logout" href="{{ url_for('logout') }}"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </header>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-wrap">
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% set heading='Supplier Management' %}
+{% block content %}
+<section class="panel form-panel"><h2>Add Supplier</h2><form method="POST" class="advanced-form"><input name="name" placeholder="Supplier name" required><input name="phone" placeholder="Phone"><input name="email" placeholder="Email"><input name="address" placeholder="Address"><button class="btn primary">Add Supplier</button></form></section>
+<section class="panel"><h2>Suppliers</h2><div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>Address</th></tr></thead><tbody>{% for s in suppliers %}<tr><td>{{ s.name }}</td><td>{{ s.phone }}</td><td>{{ s.email }}</td><td>{{ s.address }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

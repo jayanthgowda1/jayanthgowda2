@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Inventory Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+    <section class="login-card glass">
+        <div class="login-logo">📦</div>
+        <h1>Inventory Pro</h1>
+        <p>Smart stock control dashboard for products, suppliers and inventory movement.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}
+        {% endwith %}
+        <form method="POST" class="form">
+            <label>Username</label>
+            <input name="username" value="admin" required>
+            <label>Password</label>
+            <input name="password" type="password" value="admin123" required>
+            <button class="btn primary">Login Securely</button>
+        </form>
+        <small>Demo: admin / admin123</small>
+    </section>
+</body>
+</html>

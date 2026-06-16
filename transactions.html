@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% set heading='Stock In / Stock Out' %}
+{% block content %}
+<section class="panel form-panel"><h2>Record Stock Movement</h2><form method="POST" class="advanced-form"><select name="product_id" required><option value="">Select Product</option>{% for p in products %}<option value="{{ p.id }}">{{ p.name }} | Available: {{ p.quantity }}</option>{% endfor %}</select><select name="type" required><option value="IN">Stock IN</option><option value="OUT">Stock OUT</option></select><input name="quantity" type="number" min="1" placeholder="Quantity" required><input name="note" placeholder="Note / reason"><button class="btn primary">Save Transaction</button></form></section>
+<section class="panel"><h2>Transaction History</h2><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Type</th><th>Qty</th><th>Note</th><th>Date</th></tr></thead><tbody>{% for t in transactions %}<tr><td>{{ t.product }}</td><td>{{ t.sku }}</td><td><span class="badge {{ 'green' if t.type=='IN' else 'orange' }}">{{ t.type }}</span></td><td>{{ t.quantity }}</td><td>{{ t.note }}</td><td>{{ t.created_at }}</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}
